@@ -1,0 +1,13 @@
+
+{
+  "name": "Crush Of Critters",
+  "short_name": "CrushCritters",
+  "description": "Crush Of Critters Companion App",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#202333",
+  "theme_color": "#202333",
+  "icons": []
+}
