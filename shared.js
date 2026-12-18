@@ -200,33 +200,68 @@ function getZombieRush(config, date = new Date()) {
     return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
   }
 
-  function getSnapshot(config, date = new Date()) {
-    const main = getMainEvent(config, date);
-    const paid = getPaidEvent(config, date);
-    const buff = getWeeklyBuff(config, date);
-    const boss = getBossRally(config, date);
-    const zombie = getZombieRush(config, date);
-    const alert = getHeaderAlert(config, date);
+
+function getSnapshot(config, date = new Date()) {
+  const main = getMainEvent(config, date);
+  const paid = getPaidEvent(config, date);
+  const buff = getWeeklyBuff(config, date);
+  const boss = getBossRally(config, date);
+  const zombie = getZombieRush(config, date);
+  const alert = getHeaderAlert(config, date);
+
+  function getNext(info, current) {
+    if (!info || !current) return null;
+
+    const nextIndex = (current.index + 1) % info.names.length;
+    const nextStart = current.end;
 
     return {
-      timeBand: getTimeBand(date, config),
-      mainEvent: main,
-      paidEvent: paid,
-      weeklyBuff: buff,
-      bossRally: boss,
-      zombieRush: zombie,
-      headerAlert: alert,
-      countdown: {
-        mainEvent: main ? formatCountdown(main.remainingMs) : null,
-        paidEvent: paid ? formatCountdown(paid.remainingMs) : null,
-        weeklyBuff: buff ? formatCountdown(buff.remainingMs) : null,
-        bossRally: boss ? formatCountdown(boss.remainingMs) : null,
-        zombieRush: zombie.active
-          ? formatCountdown(zombie.remainingMs)
-          : null
-      }
+      name: info.names[nextIndex],
+      index: nextIndex,
+      start: nextStart
     };
   }
+
+  function formatStart(date) {
+    return new Intl.DateTimeFormat("ja-JP", {
+      timeZone: "Asia/Tokyo",
+      month: "numeric",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).format(date);
+  }
+
+  const nextMain = getNext(config.events.main, main);
+  const nextPaid = getNext(config.events.paid, paid);
+
+  return {
+    timeBand: getTimeBand(date, config),
+    mainEvent: main,
+    nextMainEvent: nextMain,
+    paidEvent: paid,
+    nextPaidEvent: nextPaid,
+    weeklyBuff: buff,
+    bossRally: boss,
+    zombieRush: zombie,
+    headerAlert: alert,
+    countdown: {
+      mainEvent: main ? formatCountdown(main.remainingMs) : null,
+      paidEvent: paid ? formatCountdown(paid.remainingMs) : null,
+      weeklyBuff: buff ? formatCountdown(buff.remainingMs) : null,
+      bossRally: boss ? formatCountdown(boss.remainingMs) : null,
+      zombieRush: zombie.active
+        ? formatCountdown(zombie.remainingMs)
+        : null
+    },
+    nextStart: {
+      mainEvent: nextMain ? formatStart(nextMain.start) : null,
+      paidEvent: nextPaid ? formatStart(nextPaid.start) : null
+    }
+  };
+}
+
 
   const COC = {
     getTimeBand,
