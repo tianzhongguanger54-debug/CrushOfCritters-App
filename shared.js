@@ -89,44 +89,59 @@
     return getCycle(config.events.bossRally, date);
   }
 
-  function getZombieRush(config, date = new Date()) {
-    const settings = config.events.zombieRush;
-    const currentMinutes = getJSTMinutes(date);
-    const duration = settings.durationHours * 60;
+  
+function getZombieRush(config, date = new Date()) {
+  const settings = config.events.zombieRush;
+  const duration = settings.durationHours * 60 * 60 * 1000;
 
-    for (let offset = -1; offset <= 0; offset++) {
-      const dayStart = new Date(date);
-      dayStart.setUTCHours(0, 0, 0, 0);
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(date);
 
-      // JST midnight converted to UTC
-      const jstDate = new Date(
-        dayStart.getTime() - 9 * HOUR + offset * DAY
+  const values = {};
+  for (const part of parts) {
+    if (part.type !== "literal") {
+      values[part.type] = Number(part.value);
+    }
+  }
+
+  const todayJST = Date.UTC(
+    values.year,
+    values.month - 1,
+    values.day
+  ) - 9 * 60 * 60 * 1000;
+
+  for (let offset = -1; offset <= 0; offset++) {
+    const jstMidnightUTC = todayJST + offset * 24 * 60 * 60 * 1000;
+
+    for (const hour of settings.hours) {
+      const start = new Date(
+        jstMidnightUTC + hour * 60 * 60 * 1000
       );
+      const end = new Date(start.getTime() + duration);
 
-      for (const hour of settings.hours) {
-        const start = new Date(
-          jstDate.getTime() + 9 * HOUR + hour * HOUR
-        );
-        const end = new Date(start.getTime() + duration * 60 * 1000);
-
-        if (date >= start && date < end) {
-          return {
-            active: true,
-            start,
-            end,
-            remainingMs: end.getTime() - date.getTime()
-          };
-        }
+      if (date >= start && date < end) {
+        return {
+          active: true,
+          start,
+          end,
+          remainingMs: end.getTime() - date.getTime()
+        };
       }
     }
-
-    return {
-      active: false,
-      start: null,
-      end: null,
-      remainingMs: 0
-    };
   }
+
+  return {
+    active: false,
+    start: null,
+    end: null,
+    remainingMs: 0
+  };
+}
+
 
   function parseClock(value) {
     const parts = value.split(":").map(Number);
