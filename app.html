@@ -150,6 +150,8 @@ function updateScreen() {
 
   setText("main", data.mainEvent?.name);
   setText("mainTimer", "終了まで " + data.countdown.mainEvent);
+  setText("nextMain", data.nextMainEvent?.name);
+setText("nextMainTime", "開催開始予定 " + data.nextStart.mainEvent);
   setText("paid", data.paidEvent?.name);
   setText("paidTimer", "終了まで " + data.countdown.paidEvent);
   setText("buff", data.weeklyBuff?.name);
