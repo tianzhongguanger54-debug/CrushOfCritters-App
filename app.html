@@ -304,7 +304,7 @@ function updateScreen() {
 
   const now = new Date();
   const data = COC.getSnapshot(config, now);
-
+applyTheme(data.timeBand);
   setText("clock", now.toLocaleString("ja-JP", {
     timeZone: "Asia/Tokyo",
     hour12: false
@@ -339,8 +339,6 @@ setText("nextMainTime", "開催開始予定 " + data.nextStart.mainEvent);
       "切り替わりまで " + COC.formatCountdown(data.headerAlert.remainingMs)
     );
   }
-
-  setText("theme", data.timeBand);
 }
 
 async function start() {
