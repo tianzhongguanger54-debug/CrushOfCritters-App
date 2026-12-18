@@ -139,6 +139,14 @@ function update() {
 update();
 setInterval(update, 1000);
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("アプリ設定OK"))
+      .catch(error => console.error("登録エラー", error));
+  });
+}
+</script>
 </body>
 </html>
