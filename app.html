@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#202333">
+<title>Crush Of Critters</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px 16px 35px;
+  color: white;
+  background: #202333;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+header { text-align: center; padding: 20px 0; }
+h1 { font-size: 25px; margin: 0 0 5px; }
+.subtitle { font-size: 10px; letter-spacing: 2px; color: #c2c8dc; }
+#clock { font-size: 18px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+.card {
+  background: rgba(35, 42, 62, .88);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+  backdrop-filter: blur(8px);
+}
+.label { color: #c2c8dc; font-size: 12px; }
+.value { font-size: 19px; font-weight: bold; margin-top: 8px; }
+.timer { color: #d9ddff; font-size: 13px; margin-top: 7px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.grid .card { margin: 0; min-width: 0; }
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 20px;
+}
+.shortcuts a, .shortcuts button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 7px 2px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px;
+  background: #39425d;
+  color: white;
+  font-size: 11px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.shortcuts button { cursor: pointer; }
+footer {
+  text-align: center;
+  color: #aab2cb;
+  font-size: 11px;
+  margin-top: 25px;
+}
+#error { color: #ffaaaa; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Crush Of Critters</h1>
+  <div class="subtitle">MONSABA COMPANION</div>
+  <div id="clock">読み込み中...</div>
+</header>
+
+<div class="card">
+  <div class="label">メインイベント</div>
+  <div class="value" id="main">---</div>
+  <div class="timer" id="mainTimer"></div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="label">有料イベント</div>
+    <div class="value" id="paid">---</div>
+    <div class="timer" id="paidTimer"></div>
+  </div>
+  <div class="card">
+    <div class="label">週間バフ</div>
+    <div class="value" id="buff">---</div>
+    <div class="timer" id="buffTimer"></div>
+  </div>
+  <div class="card">
+    <div class="label">ボスラリー</div>
+    <div class="value" id="boss">---</div>
+    <div class="timer" id="bossTimer"></div>
+  </div>
+  <div class="card">
+    <div class="label">ゾンビラッシュ</div>
+    <div class="value" id="zombie">---</div>
+    <div class="timer" id="zombieTimer"></div>
+  </div>
+</div>
+
+<div class="card" id="alertCard" hidden>
+  <div class="label">お知らせ</div>
+  <div class="value" id="alert"></div>
+  <div class="timer" id="alertTimer"></div>
+</div>
+
+<nav class="shortcuts">
+  <a id="zukan" href="#">図鑑</a>
+  <a id="tools" href="#">道具</a>
+  <button id="refresh" type="button">更新</button>
+  <a id="guide" href="#">攻略</a>
+  <a id="events" href="#">日程</a>
+</nav>
+
+<footer>monsaba.com | <span id="theme">---</span></footer>
+<div id="error"></div>
+
+<script src="./shared.js"></script>
+<script>
+let config = null;
+
+function setText(id, value) {
+  document.getElementById(id).textContent = value ?? "---";
+}
+
+function updateScreen() {
+  if (!config || !window.COC) return;
+
+  const now = new Date();
+  const data = COC.getSnapshot(config, now);
+
+  setText("clock", now.toLocaleString("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    hour12: false
+  }));
+
+  setText("main", data.mainEvent?.name);
+  setText("mainTimer", "終了まで " + data.countdown.mainEvent);
+  setText("paid", data.paidEvent?.name);
+  setText("paidTimer", "終了まで " + data.countdown.paidEvent);
+  setText("buff", data.weeklyBuff?.name);
+  setText("buffTimer", "切り替わりまで " + data.countdown.weeklyBuff);
+  setText("boss", data.bossRally?.name);
+  setText("bossTimer", "切り替わりまで " + data.countdown.bossRally);
+
+  setText("zombie",
+    data.zombieRush.active ? "開催中" : "開催していません"
+  );
+  setText("zombieTimer",
+    data.zombieRush.active
+      ? "終了まで " + data.countdown.zombieRush
+      : "次回開催時刻を確認してください"
+  );
+
+  const alertCard = document.getElementById("alertCard");
+  alertCard.hidden = !data.headerAlert;
+
+  if (data.headerAlert) {
+    setText("alert", data.headerAlert.text);
+    setText("alertTimer",
+      "切り替わりまで " + COC.formatCountdown(data.headerAlert.remainingMs)
+    );
+  }
+
+  setText("theme", data.timeBand);
+}
+
+async function start() {
+  try {
+    if (!window.COC) throw new Error("shared.js を読み込めません");
+
+    const response = await fetch("./shared-data.json");
+    if (!response.ok) throw new Error("設定ファイルを読み込めません");
+
+    config = await response.json();
+
+    document.getElementById("zukan").href = config.pages.zukan;
+    document.getElementById("tools").href = config.pages.tools;
+    document.getElementById("guide").href = config.pages.guide;
+    document.getElementById("events").href = config.pages.events;
+
+    document.getElementById("refresh").addEventListener("click", () => {
+      updateScreen();
+    });
+
+    updateScreen();
+    setInterval(updateScreen, 1000);
+  } catch (error) {
+    document.getElementById("error").textContent = error.message;
+  }
+}
+
+start();
+</script>
+</body>
+</html>
