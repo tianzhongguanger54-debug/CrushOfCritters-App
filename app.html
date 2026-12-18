@@ -128,6 +128,73 @@ footer {
   color: #ffaaaa;
   white-space: pre-wrap;
 }
+
+.tatari-area {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(125px, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.mini-grid .card {
+  padding: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mini-grid .value {
+  font-size: 15px;
+}
+
+.main-event {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-wrap: anywhere;
+}
+
+.event-divider {
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+@media (max-width: 360px) {
+  .dashboard {
+    gap: 7px;
+  }
+
+  .mini-grid {
+    gap: 7px;
+    grid-template-rows: repeat(2, minmax(115px, 1fr));
+  }
+
+  .mini-grid .card {
+    padding: 8px;
+  }
+
+  .main-event {
+    padding: 11px;
+  }
+}
+
 </style>
 
 </head>
@@ -140,47 +207,68 @@ footer {
 </header>
 
 
-<div class="card">
-  <div class="label">メインイベント｜開催中</div>
-  <div class="value" id="main">---</div>
-  <div class="timer" id="mainTimer"></div>
 
-  <div style="border-top:1px solid rgba(255,255,255,.15); margin:14px 0;"></div>
-
-  <div class="label">次回開催イベント</div>
-  <div class="value" id="nextMain">---</div>
-  <div class="timer" id="nextMainTime"></div>
+<!-- タタリ表示エリア -->
+<div class="card tatari-area">
+  <div class="label">今日のタタリ</div>
+  <div class="value">タタリ図鑑</div>
+  <div class="timer">準備中</div>
 </div>
 
+<!-- イベント配置 -->
+<div class="dashboard">
 
-<div class="grid">
-  <div class="card">
-    <div class="label">有料イベント</div>
-    <div class="value" id="paid">---</div>
-    <div class="timer" id="paidTimer"></div>
+  <!-- 左側：2×2タイル -->
+  <div class="mini-grid">
+
+    <div class="card">
+      <div class="label">課金イベント</div>
+      <div class="value" id="paid">---</div>
+      <div class="timer" id="paidTimer"></div>
+    </div>
+
+    <div class="card">
+      <div class="label">ゾンビラッシュ</div>
+      <div class="value" id="zombie">---</div>
+      <div class="timer" id="zombieTimer"></div>
+    </div>
+
+    <div class="card">
+      <div class="label">今週のバフ</div>
+      <div class="value" id="buff">---</div>
+      <div class="timer" id="buffTimer"></div>
+    </div>
+
+    <div class="card">
+      <div class="label">ボスラリー</div>
+      <div class="value" id="boss">---</div>
+      <div class="timer" id="bossTimer"></div>
+    </div>
+
   </div>
-  <div class="card">
-    <div class="label">週間バフ</div>
-    <div class="value" id="buff">---</div>
-    <div class="timer" id="buffTimer"></div>
+
+  <!-- 右側：メインイベント -->
+  <div class="card main-event">
+    <div class="label">メインイベント｜開催中</div>
+    <div class="value" id="main">---</div>
+    <div class="timer" id="mainTimer"></div>
+
+    <div class="event-divider"></div>
+
+    <div class="label">次回開催イベント</div>
+    <div class="value" id="nextMain">---</div>
+    <div class="timer" id="nextMainTime"></div>
   </div>
-  <div class="card">
-    <div class="label">ボスラリー</div>
-    <div class="value" id="boss">---</div>
-    <div class="timer" id="bossTimer"></div>
-  </div>
-  <div class="card">
-    <div class="label">ゾンビラッシュ</div>
-    <div class="value" id="zombie">---</div>
-    <div class="timer" id="zombieTimer"></div>
-  </div>
+
 </div>
 
+<!-- お知らせ -->
 <div class="card" id="alertCard" hidden>
   <div class="label">お知らせ</div>
   <div class="value" id="alert"></div>
   <div class="timer" id="alertTimer"></div>
 </div>
+
 
 <nav class="shortcuts">
   <a id="zukan" href="#">図鑑</a>
