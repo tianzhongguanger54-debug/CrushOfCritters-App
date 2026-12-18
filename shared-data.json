@@ -1,0 +1,181 @@
+
+{
+  "app": {
+    "name": "Crush Of Critters",
+    "site": "https://monsaba.com"
+  },
+  "pages": {
+    "home": "https://monsaba.com/",
+    "zukan": "https://monsaba.com/wiki/zukan",
+    "tools": "https://monsaba.com/tools/",
+    "guide": "https://monsaba.com/wiki/",
+    "events": "https://monsaba.com/wiki/guide"
+  },
+  "shortcuts": [
+    {
+      "label": "図鑑",
+      "url": "https://monsaba.com/wiki/zukan"
+    },
+    {
+      "label": "道具",
+      "url": "https://monsaba.com/tools/"
+    },
+    {
+      "label": "更新",
+      "action": "refresh"
+    },
+    {
+      "label": "攻略",
+      "url": "https://monsaba.com/wiki/"
+    },
+    {
+      "label": "日程",
+      "url": "https://monsaba.com/wiki/guide"
+    }
+  ],
+  "timeBands": {
+    "morning": {
+      "start": 6,
+      "end": 10
+    },
+    "day": {
+      "start": 10,
+      "end": 16
+    },
+    "evening": {
+      "start": 16,
+      "end": 19
+    },
+    "night": {
+      "start": 19,
+      "end": 24
+    },
+    "midnight": {
+      "start": 0,
+      "end": 6
+    }
+  },
+  "images": {
+    "zombieRush": "https://i.imgur.com/wFh38LM_d.webp?maxwidth=760&fidelity=grand",
+    "buff": "https://i.imgur.com/lSUQWQY_d.webp?maxwidth=760&fidelity=grand",
+    "backgrounds": {
+      "morning": "https://i.imgur.com/N9ItJc7_d.webp?maxwidth=760&fidelity=grand",
+      "day": "https://i.imgur.com/6woQsuX_d.webp?maxwidth=760&fidelity=grand",
+      "evening": "https://i.imgur.com/zFJItft_d.webp?maxwidth=760&fidelity=grand",
+      "night": "https://i.imgur.com/pJqdvlZ_d.webp?maxwidth=760&fidelity=grand",
+      "midnight": "https://i.imgur.com/qdhUxvK_d.webp?maxwidth=760&fidelity=grand"
+    },
+    "events": {
+      "ラフトレース": "https://monsaba.com/assets/home/events/trial-raft.webp",
+      "遺跡探索": "https://monsaba.com/assets/home/events/torch-1.webp",
+      "ゾンビ包囲戦": "https://monsaba.com/assets/home/events/trial-shooter.webp",
+      "魔法の農場": "https://monsaba.com/assets/home/events/cozyfarm.png",
+      "釣り大会": "https://monsaba.com/assets/home/events/fishingcontest.png",
+      "お宝探し": "https://monsaba.com/assets/home/events/pickaxe.png",
+      "餌付け": "https://monsaba.com/assets/home/events/popup-food.png",
+      "貯金箱": "https://monsaba.com/assets/home/events/popup-piggy.png",
+      "フェス": "https://monsaba.com/assets/home/events/popup-feast.png",
+      "ルーレット": "https://monsaba.com/assets/home/events/popup-spin.png"
+    },
+    "bosses": {
+      "社長ゾンビ": "https://monsaba.com/assets/ui-a011/2006.webp",
+      "怪魚ゾンビ": "https://monsaba.com/assets/ui-a011/2002.webp",
+      "スターゾンビ": "https://monsaba.com/assets/ui-a011/2003.webp",
+      "タイヤゾンビ": "https://monsaba.com/assets/ui-a011/2004.webp",
+      "酔っぱらいゾンビ": "https://monsaba.com/assets/ui-a011/2005.webp"
+    }
+  },
+  "events": {
+    "main": {
+      "names": [
+        "ラフトレース",
+        "遺跡探索",
+        "ゾンビ包囲戦",
+        "魔法の農場",
+        "釣り大会",
+        "お宝探し"
+      ],
+      "anchor": "2026-12-14T09:00:00+09:00",
+      "anchorIndex": 5,
+      "cycleDays": 3
+    },
+    "paid": {
+      "names": [
+        "餌付け",
+        "貯金箱",
+        "フェス",
+        "ルーレット"
+      ],
+      "anchor": "2026-12-15T09:00:00+09:00",
+      "cycleDays": 3
+    },
+    "weeklyBuff": {
+      "names": [
+        "弁当2倍・与ダメージ増加",
+        "ピカピカ2倍・ボスダメージ増加",
+        "餌付け2倍・ドリンク割引"
+      ],
+      "anchor": "2026-12-14T00:00:00+09:00",
+      "cycleDays": 7
+    },
+    "bossRally": {
+      "names": [
+        "社長ゾンビ",
+        "怪魚ゾンビ",
+        "スターゾンビ",
+        "タイヤゾンビ",
+        "酔っぱらいゾンビ"
+      ],
+      "anchor": "2026-12-02T09:00:00+09:00",
+      "cycleDays": 2
+    },
+    "zombieRush": {
+      "hours": [2, 6, 10, 14, 18, 22],
+      "durationHours": 3
+    }
+  },
+  "alerts": [
+    {
+      "start": "08:00",
+      "end": "08:45",
+      "text": "⚠️ボスラリー・デイリー・餌やり",
+      "target": "09:00"
+    },
+    {
+      "start": "08:45",
+      "end": "09:00",
+      "text": "⚠️ゾンラ・ボスラリー・デイリー・餌やり",
+      "target": "09:00"
+    },
+    {
+      "start": "12:45",
+      "end": "13:00",
+      "text": "⚠️ゾンラ",
+      "target": "13:00"
+    },
+    {
+      "start": "16:45",
+      "end": "17:00",
+      "text": "⚠️ゾンラ",
+      "target": "17:00"
+    },
+    {
+      "start": "20:45",
+      "end": "21:00",
+      "text": "⚠️ゾンラ",
+      "target": "21:00"
+    },
+    {
+      "start": "00:45",
+      "end": "01:00",
+      "text": "⚠️ゾンラ",
+      "target": "01:00"
+    },
+    {
+      "start": "04:45",
+      "end": "05:00",
+      "text": "⚠️ゾンラ",
+      "target": "05:00"
+    }
+  ]
+}
