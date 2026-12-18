@@ -197,6 +197,104 @@ footer {
 <script>
 let config = null;
 
+const THEMES = {
+  morning: {
+    name: "☕️朝のキャンプ",
+    text: "#493C52",
+    sub: "#66566B",
+    border: "#F2B9A6",
+    widget: ["#FCE5D6", "#E8DDF5"],
+    cards: [
+      ["#FFF2E6", "#F7D8D2"],
+      ["#F8E9F4", "#E8DDF5"],
+      ["#FFF0D8", "#F5D8C7"],
+      ["#EDE5F8", "#F8E2E8"],
+      ["#E4F3F2", "#CDE8E5"],
+      ["#FCE9D8", "#F2D0B8"]
+    ]
+  },
+  day: {
+    name: "🍽昼のキャンプ",
+    text: "#263F4C",
+    sub: "#526C73",
+    border: "#9DD8D0",
+    widget: ["#D5F0F1", "#CDE8D7"],
+    cards: [
+      ["#E5F7F8", "#CDEBEA"],
+      ["#E4F5E9", "#CBE7D6"],
+      ["#E4EFFB", "#D4E9F0"],
+      ["#E7F4E8", "#D6EADB"],
+      ["#F9EBD8", "#F0D9B9"],
+      ["#F2E4F6", "#E2D2ED"]
+    ]
+  },
+  evening: {
+    name: "🏕夕方のキャンプ",
+    text: "#513B4B",
+    sub: "#765766",
+    border: "#E9A18F",
+    widget: ["#F5C7A8", "#D9B9DC"],
+    cards: [
+      ["#FFE0C8", "#F3C2B5"],
+      ["#F6D7DC", "#DCC6E8"],
+      ["#FFE1C2", "#E9C5D5"],
+      ["#E8D4ED", "#F5C9BC"],
+      ["#D9E9E7", "#C5DCD9"],
+      ["#F6E1C9", "#EAC8B9"]
+    ]
+  },
+  night: {
+    name: "🎉夜のキャンプ",
+    text: "#FFFFFF",
+    sub: "#D9D7F0",
+    border: "#887DC5",
+    widget: ["#20264D", "#392C60"],
+    cards: [
+      ["#343B70", "#514477"],
+      ["#3A416F", "#51416C"],
+      ["#354C70", "#493D69"],
+      ["#493D70", "#653E69"],
+      ["#31565C", "#3E6468"],
+      ["#62445D", "#754B62"]
+    ]
+  },
+  midnight: {
+    name: "💤深夜のキャンプ",
+    text: "#E8ECFF",
+    sub: "#AEBBE8",
+    border: "#53649B",
+    widget: ["#0B1028", "#171D3D"],
+    cards: [
+      ["#202B50", "#29345F"],
+      ["#252B4D", "#34345E"],
+      ["#1D3652", "#294365"],
+      ["#30294F", "#44335F"],
+      ["#1C414B", "#28535A"],
+      ["#40304F", "#55375E"]
+    ]
+  }
+};
+
+function applyTheme(timeBand) {
+  const theme = THEMES[timeBand] || THEMES.night;
+  const root = document.documentElement;
+
+  root.style.setProperty("--text", theme.text);
+  root.style.setProperty("--sub", theme.sub);
+  root.style.setProperty("--border", theme.border);
+  root.style.setProperty("--bg1", theme.widget[0]);
+  root.style.setProperty("--bg2", theme.widget[1]);
+
+  document.querySelectorAll(".card").forEach((card, index) => {
+    const colors = theme.cards[index] || theme.cards[0];
+    card.style.setProperty("--card1", colors[0]);
+    card.style.setProperty("--card2", colors[1]);
+  });
+
+  setText("theme", theme.name);
+}
+
+
 function setText(id, value) {
   document.getElementById(id).textContent = value ?? "---";
 }
